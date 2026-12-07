@@ -605,6 +605,7 @@ img {
 
 #contact-form input,
 #contact-form textarea {
+  width: 100%;
   padding: 0.9rem 1rem;
   border: 1px solid rgba(181, 201, 104, 0.3);
   border-radius: 8px;
