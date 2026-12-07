@@ -590,6 +590,40 @@ img {
   transform: translateY(-2px);
 }
 
+/* Form feedback */
+.form-feedback {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.form-feedback.success {
+  background: #e7f7e8;
+  color: #1e7a32;
+  border: 1px solid #1e7a32;
+}
+
+.form-feedback.error {
+  background: #fdecea;
+  color: #b3261e;
+  border: 1px solid #b3261e;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Footer */
 footer {
   background: var(--white);

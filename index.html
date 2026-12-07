@@ -53,21 +53,20 @@
     <div class="container">
       <h2 class="section-title">Sobre mim</h2>
       <p class="section-subtitle">
-        Fora do terminal, sou mãe de pet e apaixonada por conectar pessoas e
-        ideias. No trabalho, sou desenvolvedora com mais de 5 anos de
-        experiência criando sistemas financeiros escaláveis e resilientes. Hoje,
-        combino meu background em arquitetura de software com a graduação em
-        Gestão de Projetos de TI para ser a ponte entre a estratégia de negócios
-        e a engenharia.
+        Mãe de pet, entusiasta de boas conversas e desenvolvedora com mais de 5
+        anos de experiência na construção de sistemas financeiros escaláveis.
+        Uno uma base sólida em arquitetura de software à minha formação em
+        andamento em Gestão de Projetos de TI para traduzir objetivos de negócio
+        em soluções técnicas eficientes.
       </p>
       <p class="section-subtitle" style="margin-top: 1rem;">
-        Minha carreira foi moldada no universo dinâmico de pagamentos e
-        adquirência (Getnet, YZY Digital). No dia a dia, lidero entregas
-        técnicas, conduzo integrações com bancos e adquirentes (como Sicredi,
-        Bradesco, Getnet e Santander) e cuido para que fluxos críticos rodem sem
-        sustos. Acredito que a melhor tecnologia nasce da empatia: olhando tanto
-        para a necessidade de quem usa o produto quanto para a saúde e autonomia
-        do time que o constrói.
+        Com trajetória consolidada no setor de pagamentos e adquirência (Getnet,
+        YZY Digital), atuo na linha de frente liderando entregas técnicas,
+        gerenciando integrações complexas com parceiros externos — como
+        bandeiras internacionais, adquirentes e bancos (Sicredi, Bradesco,
+        Getnet e Santander) — e mitigando riscos operacionais em fluxos
+        financeiros críticos. Para mim, código de qualidade só faz sentido quando
+        resolve a dor real do cliente e fortalece o dia a dia do time.
       </p>
       <div class="summary-highlights">
         <span class="pill small">5+ anos de experiência</span>
@@ -330,12 +329,14 @@
       <h2 class="section-title">Fale comigo</h2>
       <p class="section-subtitle">Estou aberta a novas oportunidades e parcerias</p>
       <div class="contact-grid">
-        <form class="contact-form reveal" id="contactForm">
-          <input type="text" placeholder="Seu nome" required />
-          <input type="email" placeholder="Seu e-mail" required />
-          <textarea placeholder="Sua mensagem" rows="4" required></textarea>
+        <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="25c5adab-67e5-4242-8b89-7199440daea5" />
+          <input type="text" name="name" placeholder="Seu nome" required />
+          <input type="email" name="email" placeholder="Seu e-mail" required />
+          <textarea name="message" placeholder="Sua mensagem" rows="4" required></textarea>
           <button type="submit">Enviar mensagem</button>
-        </form>
+        <div id="form-feedback" class="form-feedback" style="display:none;"></div>
+      </form>
         <div class="contact-info">
           <div class="contact-item-big">
             <div class="contact-icon">📧</div>
@@ -358,7 +359,7 @@
               <p>Clique abaixo para conversar</p>
             </div>
           </div>
-          <a href="https://wa.me/5551980289184" target="_blank" class="whatsapp-btn">💬 WhatsApp</a>
+          <a href="https://wa.me/5551980289184?text=Ol%C3%A1%20J%C3%BAlia!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="whatsapp-btn">💬 WhatsApp</a>
         </div>
       </div>
     </div>

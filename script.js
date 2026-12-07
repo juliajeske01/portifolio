@@ -42,25 +42,50 @@ document.querySelectorAll('.reveal').forEach(el => {
 });
 
 /* ========================================
-   Formulário de Contato (simulação)
+   Formulário de Contato (Web3Forms)
    ======================================== */
 const contactForm = document.getElementById('contactForm');
+const formFeedback = document.getElementById('form-feedback');
 
-contactForm.addEventListener('submit', e => {
+contactForm.addEventListener('submit', async e => {
   e.preventDefault();
 
   const btn = contactForm.querySelector('button');
   const originalText = btn.textContent;
 
+  // Estado de loading
   btn.textContent = 'Enviando...';
   btn.disabled = true;
+  formFeedback.style.display = 'none';
+  formFeedback.className = 'form-feedback';
+  formFeedback.textContent = '';
 
-  setTimeout(() => {
-    alert('Mensagem enviada com sucesso! Retornarei em breve.');
-    contactForm.reset();
+  try {
+    const formData = new FormData(contactForm);
+
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      formFeedback.classList.add('success');
+      formFeedback.textContent = 'Mensagem enviada com sucesso! Retornarei em breve.';
+      formFeedback.style.display = 'block';
+      contactForm.reset();
+    } else {
+      throw new Error(data.message || 'Erro ao enviar mensagem.');
+    }
+  } catch (error) {
+    formFeedback.classList.add('error');
+    formFeedback.textContent = error.message || 'Erro ao enviar. Tente novamente.';
+    formFeedback.style.display = 'block';
+  } finally {
     btn.textContent = originalText;
     btn.disabled = false;
-  }, 1500);
+  }
 });
 
 /* ========================================
