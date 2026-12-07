@@ -44,49 +44,50 @@ document.querySelectorAll('.reveal').forEach(el => {
 /* ========================================
    Formulário de Contato (Web3Forms)
    ======================================== */
-const contactForm = document.getElementById('contactForm');
-const formFeedback = document.getElementById('form-feedback');
+const form = document.getElementById("contact-form");
 
-contactForm.addEventListener('submit', async e => {
-  e.preventDefault();
+if (form) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    console.log("Submit capturado com sucesso!");
 
-  const btn = contactForm.querySelector('button');
-  const originalText = btn.textContent;
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
 
-  // Estado de loading
-  btn.textContent = 'Enviando...';
-  btn.disabled = true;
-  formFeedback.style.display = 'none';
-  formFeedback.className = 'form-feedback';
-  formFeedback.textContent = '';
+    const formData = new FormData(form);
+    const json = JSON.stringify(Object.fromEntries(formData));
 
-  try {
-    const formData = new FormData(contactForm);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: json
+      });
 
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: formData,
-    });
+      const result = await response.json();
+      console.log("Resposta:", result);
 
-    const data = await response.json();
-
-    if (data.success) {
-      formFeedback.classList.add('success');
-      formFeedback.textContent = 'Mensagem enviada com sucesso! Retornarei em breve.';
-      formFeedback.style.display = 'block';
-      contactForm.reset();
-    } else {
-      throw new Error(data.message || 'Erro ao enviar mensagem.');
+      if (result.success) {
+        alert("Mensagem enviada com sucesso!");
+        form.reset();
+      } else {
+        alert("Erro: " + result.message);
+      }
+    } catch (error) {
+      console.error("Erro:", error);
+      alert("Falha de conexão ao enviar.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Enviar";
     }
-  } catch (error) {
-    formFeedback.classList.add('error');
-    formFeedback.textContent = error.message || 'Erro ao enviar. Tente novamente.';
-    formFeedback.style.display = 'block';
-  } finally {
-    btn.textContent = originalText;
-    btn.disabled = false;
-  }
-});
+  });
+} else {
+  console.error("Formulário #contact-form não encontrado no HTML!");
+}
 
 /* ========================================
    Efeito Tilt nos Cards de Projeto

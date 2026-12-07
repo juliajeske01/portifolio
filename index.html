@@ -329,14 +329,15 @@
       <h2 class="section-title">Fale comigo</h2>
       <p class="section-subtitle">Estou aberta a novas oportunidades e parcerias</p>
       <div class="contact-grid">
-        <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <form id="contact-form">
           <input type="hidden" name="access_key" value="25c5adab-67e5-4242-8b89-7199440daea5" />
+
           <input type="text" name="name" placeholder="Seu nome" required />
           <input type="email" name="email" placeholder="Seu e-mail" required />
-          <textarea name="message" placeholder="Sua mensagem" rows="4" required></textarea>
-          <button type="submit">Enviar mensagem</button>
-        <div id="form-feedback" class="form-feedback" style="display:none;"></div>
-      </form>
+          <textarea name="message" placeholder="Sua mensagem" required></textarea>
+
+          <button type="submit" id="submit-btn">Enviar</button>
+        </form>
         <div class="contact-info">
           <div class="contact-item-big">
             <div class="contact-icon">📧</div>
